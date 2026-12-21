@@ -33,7 +33,7 @@ Both are off by default and fall back to `whisper.cpp` if they fail.
 ```sh
 VENV="$HOME/Library/Application Support/DonTypeless/pyserver/venv"
 python3 -m venv "$VENV"
-"$VENV/bin/pip" install faster-whisper
+"$VENV/bin/pip" install faster-whisper 'av<17'  # av 17+ breaks faster-whisper 1.2.1
 ```
 
 The first use downloads the speech model. Then enable it in Settings → Local Whisper.

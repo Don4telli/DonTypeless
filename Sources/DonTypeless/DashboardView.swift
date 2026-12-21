@@ -1096,7 +1096,7 @@ private struct SettingsView: View {
                 Toggle(tr("Use Deepgram (cloud)"), isOn: $store.settings.useDeepgramEngine)
                 Text(tr(DeepgramEngineService.apiKey() == nil
                      ? "No DEEPGRAM_API_KEY found. Add it to ~/.dontypeless.env — until then this falls back to whisper.cpp."
-                     : "Sends your audio to Deepgram's servers. Latency stays low regardless of audio length, but it needs network and spends paid quota per dictation. Falls back to whisper.cpp on any failure. Takes priority over the faster-whisper toggle above."))
+                     : "Sends your audio to Deepgram's servers. Latency stays low regardless of audio length, but it needs network and spends paid quota per dictation. Falls back to whisper.cpp on any failure. Turning this on switches off the faster-whisper engine."))
                     .font(.system(size: 11)).foregroundStyle(Theme.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)
             }

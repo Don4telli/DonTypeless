@@ -133,15 +133,19 @@ struct AppSettings: Codable, Equatable {
     /// ~28% faster on this Mac at matched settings (3.8s vs 5.3s, beam=1 on a
     /// 28.5s clip) because CTranslate2's CPU kernels are more efficient than
     /// whisper.cpp's.
-    var useFasterWhisperEngine = false
+    var useFasterWhisperEngine = false {
+        didSet { if useFasterWhisperEngine { useDeepgramEngine = false } }
+    }
     /// When true and a Deepgram API key is available (see DeepgramEngineService.apiKey),
     /// transcription goes to Deepgram Nova-3 in the cloud instead of any
     /// local engine, with ~1s latency
     /// regardless of audio length. Opt-in only: costs paid quota and needs
-    /// network. Takes priority over useFasterWhisperEngine when both are on,
+    /// network. Mutually exclusive with useFasterWhisperEngine,
     /// and falls back to whisper.cpp on any failure (no key, no network,
     /// bad response).
-    var useDeepgramEngine = false
+    var useDeepgramEngine = false {
+        didSet { if useDeepgramEngine { useFasterWhisperEngine = false } }
+    }
 
     private enum CodingKeys: String, CodingKey {
         case whisperExecutablePath, whisperModelPath, formattingProvider, formattingModel, outputMode
@@ -167,6 +171,9 @@ struct AppSettings: Codable, Equatable {
         captureFormat = try values.decodeIfPresent(CaptureFormat.self, forKey: .captureFormat) ?? captureFormat
         useFasterWhisperEngine = try values.decodeIfPresent(Bool.self, forKey: .useFasterWhisperEngine) ?? useFasterWhisperEngine
         useDeepgramEngine = try values.decodeIfPresent(Bool.self, forKey: .useDeepgramEngine) ?? useDeepgramEngine
+        // Older settings files can have both on. Observers don't run inside
+        // init, so keep the one the router was already using.
+        if useDeepgramEngine { useFasterWhisperEngine = false }
         uiLanguage = try values.decodeIfPresent(UILanguage.self, forKey: .uiLanguage) ?? uiLanguage
     }
 }

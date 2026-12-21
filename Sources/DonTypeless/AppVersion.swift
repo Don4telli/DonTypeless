@@ -8,7 +8,7 @@ import Foundation
 /// Bundle.main has no CFBundleShortVersionString.
 enum AppVersion {
     /// Keep this in sync with CFBundleShortVersionString in Resources/Info.plist.
-    private static let fallback = "0.11.4"
+    private static let fallback = "0.12.0"
 
     static var shortVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? fallback
